@@ -1,0 +1,54 @@
+:root{
+  --bg:#faf7f0; --card:#ffffff; --text:#2b2b2b; --muted:#8a8578;
+  --green:#4caf7d; --green-d:#3a9263; --red:#e07a6b; --grey:#d8d2c4;
+  --accent:#e8f4ec; --shadow:0 4px 18px rgba(0,0,0,0.06); --radius:18px;
+}
+:root[data-theme="dark"]{
+  --bg:#1b1d1a; --card:#262924; --text:#eee; --muted:#9a9a8f;
+  --accent:#243329; --shadow:0 4px 18px rgba(0,0,0,0.3);
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:40px;transition:.3s;
+  padding-top:env(safe-area-inset-top,0px)}
+.wrap{max-width:760px;margin:auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 4px}
+header h1{font-size:1.3rem}
+header p{color:var(--muted);font-size:.85rem}
+.themebtn{background:var(--card);border:none;border-radius:50%;width:42px;height:42px;font-size:1.2rem;box-shadow:var(--shadow);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
+.card{background:var(--card);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);text-align:center;transition:.3s}
+.card h2{font-size:1.5rem;margin-top:4px}
+.card span{color:var(--muted);font-size:.8rem}
+.section{background:var(--card);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+.section h3{margin-bottom:12px;font-size:1.05rem}
+.today{display:flex;flex-direction:column;gap:10px}
+.today .date{font-size:1.1rem;font-weight:600}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+button.big{flex:1;min-width:140px;padding:16px;border:none;border-radius:14px;font-size:1rem;font-weight:600;cursor:pointer;transition:.2s;color:#fff}
+.btn-yes{background:var(--green)} .btn-yes:hover{background:var(--green-d)}
+.btn-no{background:var(--red)} .btn-no:hover{opacity:.85}
+select,input{padding:10px;border-radius:10px;border:1px solid var(--grey);background:var(--bg);color:var(--text);font-size:.95rem;width:100%}
+.statusline{font-size:.9rem;color:var(--muted)}
+.calnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.calnav button{background:var(--accent);border:none;border-radius:10px;padding:8px 14px;cursor:pointer;font-size:1rem}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.calgrid .dow{font-size:.75rem;color:var(--muted);padding:4px 0}
+.daycell{position:relative;aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--accent);font-size:.85rem;transition:.15s}
+.daycell:hover{transform:scale(1.06)}
+.daycell.today{outline:2px solid var(--green)}
+.daycell.empty{visibility:hidden}
+.dot{position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%}
+.dot.g{background:var(--green)} .dot.r{background:var(--red)} .dot.grey{background:var(--grey)}
+.histrow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--accent);font-size:.9rem}
+.histrow:last-child{border:none}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--green);color:#fff;padding:12px 22px;border-radius:30px;opacity:0;transition:.3s;z-index:50;font-size:.9rem;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.settingsgrid{display:grid;gap:10px}
+.settingsgrid label{font-size:.85rem;color:var(--muted)}
+.warnbtn{background:var(--red);color:#fff;border:none;border-radius:10px;padding:12px;cursor:pointer;font-weight:600}
+.okbtn{background:var(--green);color:#fff;border:none;border-radius:10px;padding:12px;cursor:pointer;font-weight:600}
+.modalbg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal{background:var(--card);border-radius:16px;padding:20px;max-width:360px;width:100%}
+.modal p{margin:10px 0;font-size:.9rem;color:var(--muted)}
+.modal .mbtns{display:flex;gap:10px;margin-top:14px}
+@media(max-width:400px){.cards{grid-template-columns:1fr 1fr}}

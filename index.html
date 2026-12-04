@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🥛 Milk Tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div><h1>🥛 Milk Tracker</h1><p id="welcome"></p></div>
+  <button class="themebtn" onclick="toggleTheme()">🌓</button>
+</header>
+
+<div class="cards" id="cards"></div>
+
+<div class="section today">
+  <h3>Today's Delivery</h3>
+  <div class="date" id="todayDate"></div>
+  <div class="statusline" id="todayStatus"></div>
+  <div class="btnrow">
+    <button class="big btn-yes" onclick="setStatus(todayKey(),'received')">✅ Received Milk</button>
+    <button class="big btn-no" onclick="setStatus(todayKey(),'missed')">❌ Not Received</button>
+  </div>
+  <div id="reasonBox" style="display:none">
+    <label>Reason</label>
+    <select id="reasonSel" onchange="saveReason(todayKey())">
+      <option value="">Select reason</option>
+      <option value="Milkman Didn't Come">Milkman Didn't Come</option>
+      <option value="We Didn't Need Milk">We Didn't Need Milk</option>
+      <option value="Other">Other</option>
+    </select>
+  </div>
+</div>
+
+<div class="section">
+  <div class="calnav">
+    <button onclick="changeMonth(-1)">◀</button>
+    <h3 id="calTitle"></h3>
+    <button onclick="changeMonth(1)">▶</button>
+  </div>
+  <div class="calgrid" id="calGrid"></div>
+</div>
+
+<div class="section">
+  <h3>Monthly Summary</h3>
+  <div id="monthSummary" class="statusline"></div>
+</div>
+
+<div class="section">
+  <h3>Monthly History</h3>
+  <div id="history"></div>
+</div>
+
+<div class="section">
+  <h3>Settings</h3>
+  <div class="settingsgrid">
+    <label>Price per litre (₹)</label>
+    <input type="number" id="priceInput" min="1">
+    <button class="okbtn" onclick="saveSettings()">Save Settings</button>
+    <hr style="border-color:var(--accent);margin:8px 0">
+    <button class="warnbtn" onclick="askConfirm('day')">Reset Selected Day (today)</button>
+    <button class="warnbtn" onclick="askConfirm('month')">Clear Current Month</button>
+    <button class="warnbtn" onclick="askConfirm('all')">Reset All Data</button>
+    <button class="okbtn" onclick="exportCSV()">⬇ Export CSV</button>
+  </div>
+</div>
+</div>
+
+<div class="modalbg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle"></h3>
+    <p id="modalText"></p>
+    <div class="mbtns">
+      <button class="okbtn" style="flex:1" onclick="closeModal()">Cancel</button>
+      <button class="warnbtn" style="flex:1" id="modalConfirmBtn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
